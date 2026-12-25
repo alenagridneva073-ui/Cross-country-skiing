@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Беговые лыжи — полный гид</title>
+<meta name="description" content="Всё о беговых лыжах: виды, характеристики, дистанции, техника, тренировки, соревнования.">
+<style>
+:root{
+  --bg:#0b1622; --bg-soft:#122032; --card:#16263a; --line:#22374f;
+  --text:#e8f1f8; --muted:#9fb4c7; --accent:#3ec1ff; --accent-2:#7ce0c3;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,#08111b,#0b1622 40%,#0b1622);
+  color:var(--text); line-height:1.65; min-height:100vh;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,17,27,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--text)}
+.logo .mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#06131d;font-weight:800;
+}
+nav.main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+nav.main-nav a{
+  display:block;padding:8px 12px;border-radius:10px;
+  color:var(--muted);font-size:.92rem;cursor:pointer;
+}
+nav.main-nav a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+nav.main-nav a.active{background:var(--card);color:var(--accent)}
+.burger{display:none;background:var(--card);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--line);
+  background:radial-gradient(900px 320px at 15% -10%,rgba(62,193,255,.16),transparent 60%)}
+.hero h1{font-size:2.2rem;line-height:1.2;margin-bottom:14px}
+.hero p{color:var(--muted);max-width:760px;font-size:1.05rem}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tag{background:var(--card);border:1px solid var(--line);color:var(--muted);
+  padding:6px 12px;border-radius:999px;font-size:.85rem}
+
+main{padding:36px 0 60px}
+section.block{margin-bottom:42px}
+h2{font-size:1.5rem;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:1.15rem;margin:22px 0 10px}
+p{margin-bottom:14px}
+ul,ol{margin:0 0 16px 22px}
+li{margin-bottom:8px}
+
+.grid{display:grid;gap:18px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;transition:.2s;
+}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card h3{margin-top:0}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:0}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;
+  background:var(--card);border-radius:var(--radius);overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--bg-soft);color:var(--accent);font-weight:600}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(62,193,255,.05)}
+
+.note{
+  background:var(--bg-soft);border-left:4px solid var(--accent);
+  border-radius:10px;padding:14px 18px;color:var(--muted);margin:18px 0;
+}
+.note strong{color:var(--text)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:10px 16px;font-size:.92rem;cursor:pointer}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+
+footer.site-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
+footer.site-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media(max-width:820px){
+  .burger{display:block}
+  nav.main-nav{display:none;width:100%}
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;padding-bottom:10px}
+  .hero h1{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap top-bar">
+    <a class="logo" data-nav="index"><span class="mark">БЛ</span> Беговые лыжи</a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <nav class="main-nav">
+      <ul id="navList">
+        <li><a data-nav="index">Главная</a></li>
+        <li><a data-nav="istoriya">История</a></li>
+        <li><a data-nav="klassicheskiy-hod">Классика</a></li>
+        <li><a data-nav="konkovyy-hod">Конёк</a></li>
+        <li><a data-nav="svobodnyy-stil">Свободный</a></li>
+        <li><a data-nav="lyzhi-dlya-klassiki">Лыжи классика</a></li>
+        <li><a data-nav="lyzhi-dlya-konka">Лыжи конёк</a></li>
+        <li><a data-nav="universalnye-lyzhi">Универсальные</a></li>
+        <li><a data-nav="palochki-i-botinki">Палки и ботинки</a></li>
+        <li><a data-nav="masternie-i-parafiny">Мастерские</a></li>
+        <li><a data-nav="kak-vybrat-lyzhi">Как выбрать</a></li>
+        <li><a data-nav="distancii">Дистанции</a></li>
+        <li><a data-nav="sorevnovaniya">Соревнования</a></li>
+        <li><a data-nav="biatlon">Биатлон</a></li>
+        <li><a data-nav="tehnika-i-obuchenie">Техника</a></li>
+        <li><a data-nav="trenirovki">Тренировки</a></li>
+        <li><a data-nav="travmy-i-profilaktika">Травмы</a></li>
+        <li><a data-nav="gornolyzhnye-kurorty">Курорты</a></li>
+        <li><a data-nav="terminologiya">Термины</a></li>
+        <li><a data-nav="faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 1. ГЛАВНАЯ ============ -->
+<div class="page active" id="index">
+  <section class="hero">
+    <h1>Беговые лыжи: полный гид по видам, характеристикам и дистанциям</h1>
+    <p>Беговые лыжи — один из самых доступных и одновременно технически сложных видов зимнего спорта. Этот сайт — путеводитель по миру кросс-кантри: от истории и стилей до выбора инвентаря, дистанций и соревнований.</p>
+    <div class="tags">
+      <span class="tag">Классика</span><span class="tag">Конёк</span>
+      <span class="tag">Свободный стиль</span><span class="tag">Дистанции</span>
+      <span class="tag">Биатлон</span><span class="tag">Тренировки</span>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Что вы найдёте на сайте</h2>
+    <div class="grid cols-3">
+      <div class="card"><h3>Виды и стили</h3><p>Классический, коньковый и свободный ход — чем отличаются и где применяются.</p></div>
+      <div class="card"><h3>Инвентарь</h3><p>Лыжи, палки, ботинки, мази и парафины: характеристики и подбор.</p></div>
+      <div class="card"><h3>Дистанции</h3><p>Спринт, средние и марафонские гонки, эстафеты и многодневки.</p></div>
+      <div class="card"><h3>Техника</h3><p>Попеременный, одновременный, коньковый ход и обучение с нуля.</p></div>
+      <div class="card"><h3>Соревнования</h3><p>Кубок мира, Олимпиада, Тур де Ски, любительские марафоны.</p></div>
+      <div class="card"><h3>Тренировки</h3><p>Планирование, объёмы, интервалы, ОФП и восстановление.</p></div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Кратко о беговых лыжах</h2>
+    <p>Беговые лыжи (кросс-кантри) — передвижение по снегу на лыжах с использованием мышечной силы. Это олимпийский вид спорта с 1924 года, включающий мужские и женские дисциплины, а также биатлон и лыжное двоеборье.</p>
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Длина лыж классика</td><td>на 20–30 см выше роста</td></tr>
+      <tr><td>Длина лыж конёк</td><td>на 5–15 см выше роста</td></tr>
+      <tr><td>Основные стили</td><td>классический и свободный (коньковый)</td></tr>
+      <tr><td>Типовые дистанции</td><td>1,5 км — 50 км</td></tr>
+      <tr><td>Олимпийский дебют</td><td>Шамони, 1924</td></tr>
+    </table>
+  </section>
+  <section class="block">
+    <h2>С чего начать</h2>
+    <ol>
+      <li>Определите стиль катания: классика или конёк.</li>
+      <li>Подберите лыжи по росту и весу.</li>
+      <li>Купите ботинки и палки под выбранный стиль.</li>
+      <li>Освойте базовую технику на ровном участке.</li>
+      <li>Постепенно увеличивайте дистанцию и интенсивность.</li>
+    </ol>
+    <div class="note"><strong>Совет:</strong> новичку проще стартовать с классических лыж и мягких мазей — они прощают ошибки техники.</div>
+  </section>
+</div>
+
+<!-- ============ 2. ИСТОРИЯ ============ -->
+<div class="page" id="istoriya">
+  <section class="hero"><h1>История беговых лыж</h1>
+  <p>От древних средств передвижения до олимпийской дисциплины с миллионами поклонников.</p></section>
+  <section class="block">
+    <h2>Древние корни</h2>
+    <p>Лыжи появились более 5–7 тысяч лет назад как средство передвижения по снегу у народов Скандинавии и Сибири. Древнейшие наскальные изображения найдены на территории Норвегии и России.</p>
+    <h2>Спорт и соревнования</h2>
+    <p>В XIX веке в Норвегии сформировались первые лыжные клубы и соревнования. В 1924 году лыжные гонки вошли в программу первых зимних Олимпийских игр в Шамони.</p>
+    <h2>Революция конькового хода</h2>
+    <p>В 1980-х годах финский лыжник Сикстен Ернберг массово применил коньковый ход, что перевернуло тактику гонок. С 1985 года FIS официально разделила соревнования на классический и свободный стиль.</p>
+    <h2>Современность</h2>
+    <p>Сегодня беговые лыжи — это Кубок мира, Тур де Ски, чемпионаты мира, массовые марафоны и биатлон, объединяющие миллионы участников по всему миру.</p>
+    <table>
+      <tr><th>Год</th><th>Событие</th></tr>
+      <tr><td>~5000 до н.э.</td><td>Древнейшие лыжи в Скандинавии</td></tr>
+      <tr><td>1861</td><td>Первый лыжный клуб в Норвегии</td></tr>
+      <tr><td>1924</td><td>Лыжные гонки на Олимпиаде</td></tr>
+      <tr><td>1985</td><td>Официальное разделение стилей</td></tr>
+      <tr><td>2006</td><td>Старт Тур де Ски</td></tr>
+    </table>
+  </section>
+</div>
+
+<!-- ============ 3. КЛАССИЧЕСКИЙ ХОД ============ -->
+<div class="page" id="klassicheskiy-hod">
+  <section class="hero"><h1>Классический ход</h1>
+  <p>Традиционный стиль передвижения по проложенной лыжне: лыжи движутся параллельно.</p></section>
+  <section class="block">
+    <h2>Основные виды</h2>
+    <ul>
+      <li><strong>Попеременный двухшажный</strong> — базовый ход с отталкиванием руками поочерёдно.</li>
+      <li><strong>Одновременный бесшажный</strong> — только отталкивание палками, эффективен на спусках и равнине.</li>
+      <li><strong>Одновременный одношажный</strong> — одно отталкивание ногой на один толчок руками.</li>
+      <li><strong>Попеременный четырёхшажный</strong> — для сложного рельефа.</li>
+    </ul>
+    <h2>Характеристики классических лыж</h2>
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Длина</td><td>+20–30 см к росту</td></tr>
+      <tr><td>Жёсткость</td><td>мягче, чем у коньковых</td></tr>
+      <tr><td>Профиль</td><td>выраженная колодка под мазь</td></tr>
+      <tr><td>Нанесение мази</td><td>под колодку (держащая) и на носки/пятки (скользящая)</td></tr>
+    </table>
+    <div class="note"><strong>Важно:</strong> для классики нужна подготовленная лыжня, иначе сцепление теряется.</div>
+  </section>
+</div>
+
+<!-- ============ 4. КОНЬКОВЫЙ ХОД ============ -->
+<div class="page" id="konkovyy-hod">
+  <section class="hero"><h1>Коньковый ход</h1>
+  <p>Свободный стиль с отталкиванием внутренним ребром лыжи — быстрее классики, но требует больше сил.</p></section>
+  <section class="block">
+    <h2>Виды конькового хода</h2>
+    <ul>
+      <li><strong>Одновременный полуконёк</strong> — одна нога скользит по лыжне, вторая отталкивается.</li>
+      <li><strong>Одновременный двухшажный конёк</strong> — классический вариант для равнины и подъёмов.</li>
+      <li><strong>Одновременный одношажный конёк</strong> — для крутых подъёмов.</li>
+      <li><strong>Попеременный конёк</strong> — без одновременного толчка руками.</li>
+    </ul>
+    <h2>Особенности инвентаря</h2>
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Длина</td><td>+5–15 см к росту</td></tr>
+      <tr><td>Жёсткость</td><td>жёстче классических</td></tr>
+      <tr><td>Профиль</td><td>ровный, без колодки</td></tr>
+      <tr><td>Смазка</td><td>только скользящие парафины</td></tr>
+    </table>
+    <div class="note"><strong>Совет:</strong> конёк требует широкой укатанной трассы, на узкой лыжне неэффективен.</div>
+  </section>
+</div>
+
+<!-- ============ 5. СВОБОДНЫЙ СТИЛЬ ============ -->
+<div class="page" id="svobodnyy-stil">
+  <section class="hero"><h1>Свободный стиль</h1>
+  <p>Дисциплина, в которой разрешён любой способ передвижения — чаще всего коньковый ход.</p></section>
+  <section class="block">
+    <h2>Что это такое</h2>
+    <p>Свободный стиль — официальная дисциплина FIS, где лыжник сам выбирает технику. На практике почти всегда используется коньковый ход, поскольку он быстрее классики при хорошей подготовке трассы.</p>
+    <h2>Отличия от классики</h2>
+    <table>
+      <tr><th>Критерий</th><th>Классика</th><th>Свободный стиль</th></tr>
+      <tr><td>Техника</td><td>параллельные лыжи</td><td>конёк / любой способ</td></tr>
+      <tr><td>Трасса</td><td>лыжня</td><td>широкая укатанная</td></tr>
+      <tr><td>Скорость</td><td>ниже</td><td>выше</td></tr>
+      <tr><td>Нагрузка</td><td>равномерная</td><td>выше на ноги и кор</td></tr>
+    </table>
+    <h2>Где применяется</h2>
+    <ul>
+      <li>Гонки с раздельным стартом (свободный стиль).</li>
+      <li>Скиатлон (вторая половина дистанции).</li>
+      <li>Эстафеты (этапы коньком).</li>
+      <li>Масс-старты и марафоны.</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ============ 6. ЛЫЖИ ДЛЯ КЛАССИКИ ============ -->
+<div class="page" id="lyzhi-dlya-klassiki">
+  <section class="hero"><h1>Лыжи для классического хода</h1>
+  <p>Как выбрать классические лыжи по росту, весу и жёсткости.</p></section>
+  <section class="block">
+    <h2>Ключевые характеристики</h2>
+    <table>
+      <tr><th>Параметр</th><th>Рекомендация</th></tr>
+      <tr><td>Длина</td><td>рост + 20–30 см</td></tr>
+      <tr><td>Жёсткость</td><td>по весу лыжника; колодка должна «дышать»</td></tr>
+      <tr><td>Профиль</td><td>с колодкой под держащую мазь</td></tr>
+      <tr><td>Материал</td><td>дерево (любитель) / пластик (спорт)</td></tr>
+      <tr><td>Нанесение мази</td><td>держащая — под колодку, скользящая — по краям</td></tr>
+    </table>
+    <h2>Виды классических лыж</h2>
+    <ul>
+      <li><strong>С насечкой</strong> — не требуют мази, подходят новичкам.</li>
+      <li><strong>Под мазь</strong> — лучше скользят, но нужен уход.</li>
+      <li><strong>Комби</strong> — универсальные, можно катать и классику, и конёк.</li>
+    </ul>
+    <div class="note"><strong>Проверка колодки:</strong> поставьте лыжу на ровный пол, встаньте двумя ногами — под колодкой должен остаться зазор 0,5–1 мм для бумажного листа.</div>
+  </section>
+</div>
+
+<!-- ============ 7. ЛЫЖИ ДЛЯ КОНЬКА ============ -->
+<div class="page" id="lyzhi-dlya-konka">
+  <section class="hero"><h1>Лыжи для конькового хода</h1>
+  <p>Жёсткие, ровные, короткие — характеристики коньковых лыж.</p></section>
+  <section class="block">
+    <h2>Характеристики</h2>
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Длина</td><td>рост + 5–15 см</td></tr>
+      <tr><td>Жёсткость</td><td>выше, чем у классики</td></tr>
+      <tr><td>Профиль</td><td>ровный, без колодки</td></tr>
+      <tr><td>Геометрия</td><td>прямые, с усиленным носком</td></tr>
+      <tr><td>Смазка</td><td>парафины скольжения</td></tr>
+    </table>
+    <h2>На что смотреть при покупке</h2>
+    <ul>
+      <li>Соответствие веса лыжника жёсткости лыжи.</li>
+      <li>Качество скользящей поверхности.</li>
+      <li>Тип крепления (NNN / SNS / Prolink).</li>
+      <li>Уровень: любительский, спортивный, топовый.</li>
+    </ul>
+    <div class="note"><strong>Совет:</strong> не покупайте коньковые лыжи «на вырост» — жёсткость критична.</div>
+  </section>
+</div>
+
+<!-- ============ 8. УНИВЕРСАЛЬНЫЕ ============ -->
+<div class="page" id="universalnye-lyzhi">
+  <section class="hero"><h1>Универсальные (комби) лыжи</h1>
+  <p>Компромисс между классикой и коньком для любителей.</p></section>
+  <section class="block">
+    <h2>Плюсы и минусы</h2>
+    <table>
+      <tr><th>Плюсы</th><th>Минусы</th></tr>
+      <tr><td>Один комплект на все случаи</td><td>Проигрывают специализированным</td></tr>
+      <tr><td>Дешевле двух пар</td><td>Хуже держат на классике</td></tr>
+      <tr><td>Удобны для прогулок</td><td>Менее жёсткие для конька</td></tr>
+    </table>
+    <h2>Кому подходят</h2>
+    <ul>
+      <li>Новичкам, которые ещё не определились со стилем.</li>
+      <li>Любителям прогулок по парку и лесу.</li>
+      <li>Тем, кто катает редко и не гонится за результатом.</li>
+    </ul>
+    <div class="note"><strong>Альтернатива:</strong> если бюджет позволяет — лучше две пары: классика и конёк.</div>
+  </section>
+</div>
+
+<!-- ============ 9. ПАЛКИ И БОТИНКИ ============ -->
+<div class="page" id="palochki-i-botinki">
+  <section class="hero"><h1>Палки и ботинки для беговых лыж</h1>
+  <p>Как подобрать длину палок, жёсткость и тип крепления.</p></section>
+  <section class="block">
+    <h2>Палки</h2>
+    <table>
+      <tr><th>Стиль</th><th>Длина</th></tr>
+      <tr><td>Классика</td><td>рост − 20–25 см (до подмышки)</td></tr>
+      <tr><td>Конёк</td><td>рост − 10–15 см (до плеча)</td></tr>
+      <tr><td>Универсальные</td><td>рост − 15–20 см</td></tr>
+    </table>
+    <ul>
+      <li>Материал: алюминий, стекловолокно, карбон.</li>
+      <li>Ручка: пробка, EVA, термопластик.</li>
+      <li>Темляк: обычный или «капкан» (быстросъём).</li>
+    </ul>
+    <h2>Ботинки</h2>
+    <ul>
+      <li><strong>Классика</strong> — мягкая подошва, низкий задник.</li>
+      <li><strong>Конёк</strong> — жёсткая подошва, высокая поддержка.</li>
+      <li><strong>Комби</strong> — промежуточный вариант.</li>
+    </ul>
+    <h2>Крепления</h2>
+    <table>
+      <tr><th>Система</th><th>Особенность</th></tr>
+      <tr><td>NNN</td><td>две направляющие, стандарт Rottefella</td></tr>
+      <tr><td>SNS</td><td>одна направляющая, Salomon</td></tr>
+      <tr><td>Prolink</td><td>совместимость с NNN</td></tr>
+    </table>
+  </section>
+</div>
+
+<!-- ============ 10. МАСТЕРСКИЕ И ПАРАФИНЫ ============ -->
+<div class="page" id="masternie-i-parafiny">
+  <section class="hero"><h1>Мастерские, мази и парафины</h1>
+  <p>Подготовка лыж — половина успеха на трассе.</p></section>
+  <section class="block">
+    <h2>Типы смазок</h2>
+    <table>
+      <tr><th>Тип</th><th>Назначение</th></tr>
+      <tr><td>Держащие мази (klister)</td><td>сцепление в классике</td></tr>
+      <tr><td>Скользящие парафины</td><td>улучшение скольжения</td></tr>
+      <tr><td>Порошки</td><td>соревновательное скольжение</td></tr>
+      <tr><td>Ускорители (accelerator)</td><td>финишная обработка</td></tr>
+    </table>
+    <h2>Инструменты</h2>
+    <ul>
+      <li>Утюг для парафина.</li>
+      <li>Цикля и скребок.</li>
+      <li>Щётки (нейлон, металл, конский волос).</li>
+      <li>Станок для фиксации лыж.</li>
+    </ul>
+    <h2>Температурные диапазоны</h2>
+    <table>
+      <tr><th>Погода</th><th>Парафин</th></tr>
+      <tr><td>−15 °C и ниже</td><td>холодный</td></tr>
+      <tr><td>−5…−15 °C</td><td>средний</td></tr>
+      <tr><td>0…−5 °C</td><td>тёплый</td></tr>
+      <tr><td>выше 0 °C</td><td>влажный / klister</td></tr>
+    </table>
+    <div class="note"><strong>Совет:</strong> для тренировок достаточно одного парафина и простого утюга. Сервис — для гонок.</div>
+  </section>
+</div>
+
+<!-- ============ 11. КАК ВЫБРАТЬ ============ -->
+<div class="page" id="kak-vybrat-lyzhi">
+  <section class="hero"><h1>Как выбрать беговые лыжи</h1>
+  <p>Пошаговый алгоритм подбора инвентаря под ваш уровень и стиль.</p></section>
+  <section class="block">
+    <h2>Шаг 1. Определите цель</h2>
+    <ul>
+      <li>Прогулки — подойдут комби или классика с насечкой.</li>
+      <li>Любительский спорт — отдельные пары под классику и конёк.</li>
+      <li>Соревнования — топовые модели с подбором по весу.</li>
+    </ul>
+    <h2>Шаг 2. Подбор по росту и весу</h2>
+    <table>
+      <tr><th>Тип</th><th>Длина от роста</th><th>Жёсткость</th></tr>
+      <tr><td>Классика</td><td>+20–30 см</td><td>по весу, мягче</td></tr>
+      <tr><td>Конёк</td><td>+5–15 см</td><td>по весу, жёстче</td></tr>
+      <tr><td>Комби</td><td>+15–20 см</td><td>средняя</td></tr>
+    </table>
+    <h2>Шаг 3. Бюджет</h2>
+    <ul>
+      <li>До 15 000 ₽ — любительский стартовый набор.</li>
+      <li>15 000–40 000 ₽ — уверенный любительский уровень.</li>
+      <li>От 40 000 ₽ — спортивные модели.</li>
+    </ul>
+    <div class="note"><strong>Главное правило:</strong> ботинки важнее лыж — комфорт и фиксация стопы влияют на технику больше всего.</div>
+  </section>
+</div>
+
+<!-- ============ 12. ДИСТАНЦИИ ============ -->
+<div class="page" id="distancii">
+  <section class="hero"><h1>Дистанции в беговых лыжах</h1>
+  <p>От спринта на 1,5 км до марафонов на 50 км и многодневок.</p></section>
+  <section class="block">
+    <h2>Официальные дистанции FIS</h2>
+    <table>
+      <tr><th>Тип</th><th>Мужчины</th><th>Женщины</th></tr>
+      <tr><td>Спринт</td><td>1,4–1,8 км</td><td>1,2–1,4 км</td></tr>
+      <tr><td>Средние</td><td>10–15 км</td><td>5–10 км</td></tr>
+      <tr><td>Длинные</td><td>30–50 км</td><td>20–30 км</td></tr>
+      <tr><td>Скиатлон</td><td>2×15 км</td><td>2×7,5 км</td></tr>
+      <tr><td>Эстафета</td><td>4×10 км</td><td>4×5 км</td></tr>
+    </table>
+    <h2>Форматы старта</h2>
+    <ul>
+      <li><strong>Раздельный старт</strong> — каждый через 30 сек, гонка с собой.</li>
+      <li><strong>Масс-старт</strong> — все вместе, тактика и контакт.</li>
+      <li><strong>Гонка преследования (скиатлон)</strong> — смена лыж и стиля.</li>
+      <li><strong>Спринт</strong> — квалификация + забеги на выбывание.</li>
+    </ul>
+    <h2>Марафоны</h2>
+    <p>Классические марафоны (Vasaloppet, Birkebeinerrennet, American Birkebeiner) — дистанции 50–90 км с массовым стартом для любителей и профи.</p>
+  </section>
+</div>
+
+<!-- ============ 13. СОРЕВНОВАНИЯ ============ -->
+<div class="page" id="sorevnovaniya">
+  <section class="hero"><h1>Соревнования по беговым лыжам</h1>
+  <p>Главные турниры планеты и структура сезона.</p></section>
+  <section class="block">
+    <h2>Главные турниры</h2>
+    <ul>
+      <li><strong>Олимпийские игры</strong> — раз в 4 года.</li>
+      <li><strong>Чемпионат мира</strong> — раз в 2 года.</li>
+      <li><strong>Кубок мира (FIS Cross-Country World Cup)</strong> — сезон из ~30 этапов.</li>
+      <li><strong>Тур де Ски</strong> — многодневка из 7–8 этапов.</li>
+      <li><strong>Ски Тур</strong> — скандинавская многодневка.</li>
+    </ul>
+    <h2>Дисциплины программы</h2>
+    <table>
+      <tr><th>Дисциплина</th><th>Стиль</th><th>Формат</th></tr>
+      <tr><td>Спринт</td><td>классика/конёк</td><td>квалификация + финалы</td></tr>
+      <tr><td>Раздельный старт</td><td>классика/конёк</td><td>индивидуальный</td></tr>
+      <tr><td>Скиатлон</td><td>оба</td><td>масс-старт</td></tr>
+      <tr><td>Эстафета</td><td>оба</td><td>4 этапа</td></tr>
+      <tr><td>Масс-старт</td><td>классика/конёк</td><td>общий старт</td></tr>
+    </table>
+    <h2>Российские соревнования</h2>
+    <ul>
+      <li>Чемпионат России.</li>
+      <li>Кубок России.</li>
+      <li>«Лыжня России» — массовый старт.</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ============ 14. БИАТЛОН ============ -->
+<div class="page" id="biatlon">
+  <section class="hero"><h1>Биатлон</h1>
+  <p>Лыжные гонки со стрельбой из винтовки — один из самых зрелищных зимних видов.</p></section>
+  <section class="block">
+    <h2>Форматы гонок</h2>
+    <table>
+      <tr><th>Гонка</th><th>Дистанция (м/ж)</th><th>Особенность</th></tr>
+      <tr><td>Спринт</td><td>10 / 7,5 км</td><td>2 огневых рубежа</td></tr>
+      <tr><td>Гонка преследования</td><td>12,5 / 10 км</td><td>старт по результатам спринта</td></tr>
+      <tr><td>Индивидуальная</td><td>20 / 15 км</td><td>штраф 1 мин за промах</td></tr>
+      <tr><td>Масс-старт</td><td>15 / 12,5 км</td><td>30 участников</td></tr>
+      <tr><td>Эстафета</td><td>4×7,5 / 4×6 км</td><td>по 3 запасных патрона</td></tr>
+    </table>
+    <h2>Стрельба</h2>
+    <ul>
+      <li>Два положения: лёжа и стоя.</li>
+      <li>5 мишеней на рубеж.</li>
+      <li>Штрафной круг 150 м за промах (кроме индивидуальной).</li>
+    </ul>
+    <div class="note"><strong>Интересно:</strong> в биатлоне используется специальная мелкокалиберная винтовка 5,6 мм с продольно-скользящим затвором.</div>
+  </section>
+</div>
+
+<!-- ============ 15. ТЕХНИКА И ОБУЧЕНИЕ ============ -->
+<div class="page" id="tehnika-i-obuchenie">
+  <section class="hero"><h1>Техника и обучение</h1>
+  <p>С чего начать освоение беговых лыж: базовые упражнения и ошибки.</p></section>
+  <section class="block">
+    <h2>Порядок обучения</h2>
+    <ol>
+      <li>Стойка лыжника: ноги чуть согнуты, корпус наклонён вперёд.</li>
+      <li>Скольжение на одной лыже без палок.</li>
+      <li>Попеременный двухшажный ход.</li>
+      <li>Одновременный бесшажный ход.</li>
+      <li>Спуски и торможение.</li>
+      <li>Коньковый ход (после уверенной классики).</li>
+    </ol>
+    <h2>Типичные ошибки новичка</h2>
+    <table>
+      <tr><th>Ошибка</th><th>Как исправить</th></tr>
+      <tr><td>Прямые ноги</td><td>Согнуть колени, перенести вес</td></tr>
+      <tr><td>Толчок всей стопой</td><td>Отталкиваться носком/подушечкой</td></tr>
+      <tr><td>Взгляд вниз</td><td>Смотреть на 5–10 м вперёд</td></tr>
+      <tr><td>Зажатые плечи</td><td>Расслабить руки, работать корпусом</td></tr>
+    </table>
+    <div class="note"><strong>Совет:</strong> 80% успеха — баланс на одной лыже. Тренируйте его отдельно.</div>
+  </section>
+</div>
+
+<!-- ============ 16. ТРЕНИРОВКИ ============ -->
+<div class="page" id="trenirovki">
+  <section class="hero"><h1>Тренировки лыжника</h1>
+  <p>Планирование, зоны интенсивности и структура недели.</p></section>
+  <section class="block">
+    <h2>Зоны интенсивности</h2>
+    <table>
+      <tr><th>Зона</th><th>Пульс (% макс)</th><th>Назначение</th></tr>
+      <tr><td>1 (восстановление)</td><td>55–65%</td><td>раскатка, восстановление</td></tr>
+      <tr><td>2 (аэробная)</td><td>65–75%</td><td>база, объём</td></tr>
+      <tr><td>3 (темповая)</td><td>75–85%</td><td>развитие выносливости</td></tr>
+      <tr><td>4 (пороговая)</td><td>85–92%</td><td>лактатный порог</td></tr>
+      <tr><td>5 (максимальная)</td><td>92–100%</td><td>скорость, МПК</td></tr>
+    </table>
+    <h2>Типы тренировок</h2>
+    <ul>
+      <li>Длительные (2–4 ч) — база.</li>
+      <li>Интервалы (4×4 мин, 6×3 мин) — МПК.</li>
+      <li>Темповые (30–60 мин) — порог.</li>
+      <li>Спринты (10×20 сек) — скорость.</li>
+      <li>ОФП — имитация, лыжероллеры, силовая.</li>
+    </ul>
+    <h2>Пример недели</h2>
+    <table>
+      <tr><th>День</th><th>Тренировка</th></tr>
+      <tr><td>Пн</td><td>Отдых / растяжка</td></tr>
+      <tr><td>Вт</td><td>Интервалы 5×4 мин</td></tr>
+      <tr><td>Ср</td><td>Лёгкий кросс 60 мин</td></tr>
+      <tr><td>Чт</td><td>Темповая 40 мин</td></tr>
+      <tr><td>Пт</td><td>Отдых</td></tr>
+      <tr><td>Сб</td><td>Длительная 2,5 ч</td></tr>
+      <tr><td>Вс</td><td>Восстановительная 45 мин</td></tr>
+    </table>
+  </section>
+</div>
+
+<!-- ============ 17. ТРАВМЫ ============ -->
+<div class="page" id="travmy-i-profilaktika">
+  <section class="hero"><h1>Травмы и профилактика</h1>
+  <p>Наиболее частые повреждения у лыжников и как их избежать.</p></section>
+  <section class="block">
+    <h2>Частые травмы</h2>
+    <table>
+      <tr><th>Область</th><th>Причина</th></tr>
+      <tr><td>Колено</td><td>перегрузка, неверная техника конька</td></tr>
+      <tr><td>Поясница</td><td>слабая спина, длинные объёмы</td></tr>
+      <tr><td>Плечо</td><td>однообразный толчок палками</td></tr>
+      <tr><td>Голеностоп</td><td>падения, слабые ботинки</td></tr>
+      <tr><td>Обморожения</td><td>холод, мокрые перчатки</td></tr>
+    </table>
+    <h2>Профилактика</h2>
+    <ul>
+      <li>Разминка 10–15 мин перед тренировкой.</li>
+      <li>Силовая работа 1–2 раза в неделю.</li>
+      <li>Правильная техника и обувь.</li>
+      <li>Постепенное увеличение объёма (не более +10% в неделю).</li>
+      <li>Восстановление: сон, питание, растяжка.</li>
+    </ul>
+    <div class="note"><strong>Важно:</strong> при боли в колене — снизить объём и обратиться к врачу.</div>
+  </section>
+</div>
+
+<!-- ============ 18. КУРОРТЫ ============ -->
+<div class="page" id="gornolyzhnye-kurorty">
+  <section class="hero"><h1>Курорты и трассы для беговых лыж</h1>
+  <p>Где кататься: Россия, Европа, Скандинавия.</p></section>
+  <section class="block">
+    <h2>Россия</h2>
+    <ul>
+      <li><strong>Красная Поляна</strong> — трассы разного уровня, биатлонный комплекс.</li>
+      <li><strong>Дёмино (Рыбинск)</strong> — центр лыжных гонок.</li>
+      <li><strong>Тюмень, «Жемчужина Сибири»</strong> — биатлонный центр.</li>
+      <li><strong>Ханты-Мансийск</strong> — Кубок мира по биатлону.</li>
+      <li><strong>Подмосковье</strong> — парки и лыжные базы.</li>
+    </ul>
+    <h2>Европа и Скандинавия</h2>
+    <ul>
+      <li><strong>Норвегия</strong> — Холменколлен, Лиллехаммер.</li>
+      <li><strong>Швеция</strong> — Фалун, Эстерсунд.</li>
+      <li><strong>Финляндия</strong> — Лахти, Куусамо.</li>
+      <li><strong>Италия</strong> — Валь-ди-Фьемме, Тоблах.</li>
+      <li><strong>Швейцария</strong> — Давос, Энгадин.</li>
+    </ul>
+    <h2>Что учитывать</h2>
+    <table>
+      <tr><th>Критерий</th><th>Что важно</th></tr>
+      <tr><td>Протяжённость</td><td>5–50 км трасс</td></tr>
+      <tr><td>Профиль</td><td>равнина / подъёмы</td></tr>
+      <tr><td>Подготовка</td><td>машина, ежедневная укатка</td></tr>
+      <tr><td>Инфраструктура</td><td>прокат, кафе, раздевалки</td></tr>
+    </table>
+  </section>
+</div>
+
+<!-- ============ 19. ТЕРМИНЫ ============ -->
+<div class="page" id="terminologiya">
+  <section class="hero"><h1>Словарь лыжника</h1>
+  <p>Основные термины, которые встречаются в статьях и на соревнованиях.</p></section>
+  <section class="block">
+    <table>
+      <tr><th>Термин</th><th>Значение</th></tr>
+      <tr><td>Колодка</td><td>участок лыжи под мазь, между грузовой площадкой и пяткой</td></tr>
+      <tr><td>Клистер</td><td>жидкая держащая мазь для тёплой погоды</td></tr>
+      <tr><td>Парафин</td><td>скользящая смазка</td></tr>
+      <tr><td>Скиатлон</td><td>гонка со сменой лыж и стиля</td></tr>
+      <tr><td>Масс-старт</td><td>общий старт всех участников</td></tr>
+      <tr><td>Гандикап</td><td>старт с учётом времени предыдущей гонки</td></tr>
+      <tr><td>Пейсинг</td><td>равномерное распределение сил</td></tr>
+      <tr><td>Дека</td><td>верхняя часть лыжи</td></tr>
+      <tr><td>Скользяк</td><td>скользящая поверхность лыжи</td></tr>
+      <tr><td>Лыжероллеры</td><td>тренажёр для летних тренировок</td></tr>
+      <tr><td>Имитация</td><td>передвижение без лыж, копирующее технику</td></tr>
+      <tr><td>Кембридж</td><td>не существует в лыжах — проверьте, не шутка ли 😄</td></tr>
+    </table>
+  </section>
+</div>
+
+<!-- ============ 20. FAQ ============ -->
+<div class="page" id="faq">
+  <section class="hero"><h1>Частые вопросы (FAQ)</h1>
+  <p>Ответы на вопросы новичков и любителей.</p></section>
+  <section class="block">
+    <h2>Что проще: классика или конёк?</h2>
+    <p>Классика проще для старта, конёк требует лучшего баланса и подготовки трассы.</p>
+    <h2>Можно ли катать конёк на классических лыжах?</h2>
+    <p>Технически можно, но неудобно: классические лыжи мягче и с колодкой, что мешает скольжению.</p>
+    <h2>Нужны ли лыжи с насечкой?</h2>
+    <p>Для прогулок — да, они не требуют мази. Для спорта — нет, они хуже скользят.</p>
+    <h2>Сколько стоит базовый комплект?</h2>
+    <p>Любительский стартовый набор (лыжи + палки + ботинки) — от 15 000 ₽.</p>
+    <h2>Как часто смазывать лыжи?</h2>
+    <p>Парафин — каждые 30–60 км. Держащую мазь — по погоде, обычно перед каждой тренировкой.</p>
+    <h2>С какого возраста можно начинать?</h2>
+    <p>С 4–5 лет — на коротких лыжах без палок. Профессионально — с 10–12 лет.</p>
+    <h2>Чем отличаются лыжероллеры от лыж?</h2>
+    <p>Это летний тренажёр с колёсами, повторяющий технику передвижения на лыжах.</p>
+    <h2>Опасно ли кататься на беговых лыжах?</h2>
+    <p>При правильной технике и экипировке риск минимален. Главное — разминка и осторожность на спусках.</p>
+  </section>
+</div>
+
+<!-- ============ ПЕЙДЖЕР ============ -->
+<div class="pager">
+  <a id="prevBtn">← Назад</a>
+  <a id="nextBtn">Далее →</a>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Беговые лыжи — учебный информационный проект</span>
+    <span>Сделано с ❄️ для любителей зимнего спорта</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const order = pages.map(p => p.id);
+  const navLinks = document.querySelectorAll('nav.main-nav a');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const burger = document.querySelector('.burger');
+  const nav = document.querySelector('.main-nav');
+
+  function show(id, push){
+    let idx = order.indexOf(id);
+    if (idx === -1) idx = 0;
+    pages.forEach(p => p.classList.toggle('active', p.id === order[idx]));
+    navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === order[idx]));
+    window.scrollTo({top:0, behavior:'smooth'});
+
+    const prev = order[(idx - 1 + order.length) % order.length];
+    const next = order[(idx + 1) % order.length];
+    prevBtn.textContent = '← ' + labelOf(prev);
+    nextBtn.textContent = labelOf(next) + ' →';
+    prevBtn.dataset.nav = prev;
+    nextBtn.dataset.nav = next;
+
+    if (push) history.replaceState(null, '', '#' + order[idx]);
+    nav.classList.remove('open');
+  }
+
+  function labelOf(id){
+    const link = Array.from(navLinks).find(a => a.dataset.nav === id);
+    return link ? link.textContent.trim() : id;
+  }
+
+  navLinks.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    show(a.dataset.nav, true);
+  }));
+
+  document.querySelectorAll('a.logo').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    show('index', true);
+  }));
+
+  prevBtn.addEventListener('click', e => { e.preventDefault(); show(prevBtn.dataset.nav, true); });
+  nextBtn.addEventListener('click', e => { e.preventDefault(); show(nextBtn.dataset.nav, true); });
+
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+  // Поддержка хэша при загрузке
+  const hash = location.hash.replace('#', '');
+  show(hash || 'index', false);
+
+  // Реакция на изменение хэша (кнопки "назад/вперёд")
+  window.addEventListener('hashchange', () => {
+    show(location.hash.replace('#','') || 'index', false);
+  });
+})();
+</script>
+</body>
+</html>
